@@ -639,3 +639,28 @@
 ## Summary Points
 - An M:N relationship is **valid at the conceptual level** (it gets broken up only at implementation).
 - **UML class diagrams** represent the **static data structures** in a data model.
+# Chapter 5: SQL
+- SQL is a declarative programming language--you declare what data you want to find, not how to find it. The compiler(?) abstracts the process of navigating the database.
+## Introduction To SQL:
+- DDL - Data Definition Language:
+	- SQL includes commands t create database objects such as tables, indexes, and views, as well as commands to define access rights to those database objects.
+- DML - Data Manipulation Language:
+	- SQL includes commands to insert, update, delete, and retrieve data within the database tables.
+- TCL - Transaction Control Language:
+	- DML commands in SQL are executed within the context of a transaction.
+		- A transaction is a logical unit composed of one or more SQL statements. 
+- DCL - Data Control Language:
+	- Data control commands are used to control access to data objects, such as giving a one user permission to only view the PRODUCT table, and giving another user permission to change the data in the PRODUCT table.
+- Schema:
+	- Group of database objects such as tables and indexes, that are related to each other.
+	- A single database can contain multiple schemas.
+
+## SQL Data:
+- Data Types:
+	- A specification about the kinds of data that can be stored in an attribute.
+		- Character Data
+			- Composed of any printable characters--also referred to as "String"
+				- Numeric Dat=-0981q
+					- Composed of digits
+		- Date Data
+
