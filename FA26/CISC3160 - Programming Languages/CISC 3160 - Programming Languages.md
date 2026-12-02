@@ -794,3 +794,18 @@ addCurried x y = x + y
 | `UnaryOperator<T>` | T | T | `apply` |
 | `BinaryOperator<T>` | T, T | T | `apply` |
 | `Runnable` | nothing | nothing | `run` |
+# Scheme:
+## Mimicking Lazy Evaluation:
+```scheme
+(define (foo x y)
+	(if(zero? x) x (y)))
+
+(foo (* 3 0) (lambda () (/3 0)))
+```
+**Thunk:**
+- A procedure of zero parameters that when called evaluates an expression.
+**Special Forms:**
+- Delay - Returns a thunk
+- Force - Calls an expression
+
+- Delay and Force implement "memoization"; once the thunk/promise/delayed expression is evaluated for the first time, the result is saved.
