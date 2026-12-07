@@ -701,7 +701,7 @@ p         ; (10 . 20)
 
 (foo (* 3 0) (lambda () (/ 3 0))) ; 0 -- the thunk is never called, so no division by zero
 ```
-**Thunk:**
+**Thunk/Delayed Expression/Promise:**
 - A procedure of zero parameters that when called evaluates an expression.
 - Wrapping an argument in a thunk delays its evaluation until (and unless) the thunk is called.
 
@@ -715,6 +715,66 @@ p         ; (10 . 20)
 ```
 - Delay and Force implement "memoization"; once the promise/delayed expression is evaluated for the first time, the result is saved (call-by-need).
 
+- `my-delay` & `myforce`:
+```scheme
+(define-syntax my-delay (
+	syntax-rules ()
+		((my-delay exp) (lambda () exp))))
+		
+(define-syntax my-force (
+	syntax-rules ()
+	((my-force delayed-exp) (delayed-exp))))
+```
+- The native scheme version of delay uses memoization.
+
+- `my-delay` & `my-force` memoized
+```scheme
+(define-syntax my-delay-memo (
+	syntax-rules ()
+		((my-delay-memo exp)
+			(let
+				((evaluated? #f) (value #f))
+					(lambda () 
+						(if evaluated?)
+							value
+							(let ((result exp))
+								(set! value result)
+								(set! evaluated #t)
+								value))
+								)))))
+		
+(define-syntax my-force-memo (
+	syntax-rules ()
+	((my-force-memo delayed-exp) (delayed-exp))))
+```
+## Streams:
+- Lazy-evaluated lists.
+- Save time/space by determining the next value only when needed.
+```scheme
+;; like the built in cons, but the second elt is undefined until needed.
+(define-syntax stream-cons
+	(syntax-rules (
+		((stream-cons a b) (cons a (delay b)))))
+
+;; returns the first value of the stream
+(define (stream-car stream)
+	(car stream))
+
+;; evaluates the latter elt of the stream and returns it.
+(define (stream-cdr stream)
+	(force (cdr stream)))
+	
+;; returns a lazily evaluated list of integers from low to high.
+(define (stream-range low high)
+	(if (> low high)
+	'()
+	(stream-cons low (stream-range (+ low 1) high))))
+	
+(define (stream-ref stream i)
+	(if (zero? i) 
+		(stream-car stream)
+		(stream-ref (stream-cdr stream) (- i 1))))
+```
 # ML
 ## Overview
 - Functional and **statically typed with type inference**.
