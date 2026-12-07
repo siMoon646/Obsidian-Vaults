@@ -663,4 +663,50 @@
 				- Numeric Dat=-0981q
 					- Composed of digits
 		- Date Data
+## Data Normalization:
+- The process of evaluating and correcting table structures to minimize data redundancies.
+- **Determination:**
+	- The state in which knowing the value of one attribute makes it possible to determine the value of another.
+- **Functional Dependence:**
+	- The value of one or more attributes determines the value of one or more other attributes.
+### Process Of Data Normalization:
+- Identify the dependencies of a given relations (tables)
+- Break up the relation (tables) into a set of new relations (tables).
+### Normal Forms:
+- Normalization works through a series of stages called normal forms.
 
+#### Normal Forms:
+- First Normal Form 1NF
+- Second Normal Form 2NF
+- Third Normal Form 3NF
+- Boyce-Codd Normal Form BCNF
+- Fourth Normal Form 4NF
+
+| 1NF                                                     | 2NF                                  | 3NF                                     | BCNF                                    | 4NF                                                    |
+| ------------------------------------------------------- | ------------------------------------ | --------------------------------------- | --------------------------------------- | ------------------------------------------------------ |
+| Table Formant,<br>No repeating groups,<br>PK identified | 1NF +<br>No partial <br>dependencies | 2NF +<br>No transitive <br>dependencies | Every determinant<br>is a candidate key | 3NF +<br>No independent<br>multivalued<br>dependencies |
+
+### Structural point of view of normal forms:
+- 3NF is higher normal form than 1NF.
+- Denormalization produces a lower normal form.
+
+#### Convert To 1NF:
+- Eliminate repeating groups
+- Identify PK
+- Identify all dependencies
+	- **Repeating Groups:**
+		- When a group of multiple entries of the same type can exist for any single key attribute occurrences.
+		- **Eliminate By** making sure each row defines a single entity instance and that each row-column intersection has only a single value.
+#### Convert To 2NF:
+- Occurs only when the 1NF has a composite key. If the 1NF already has a single-attribute PK, then the table is already 2NF.
+
+- Make new tables to eliminate partial dependencies.
+- Reassign corresponding dependent attributes.
+- **The table is in 2NF when:**
+	- Is in 1NF
+	- Includes no partial dependencies.
+
+#### Convert To 3NF:
+- **The table is in 3NF when:**
+	- Is in 2NF
+	- Includes no transitive dependencies.
