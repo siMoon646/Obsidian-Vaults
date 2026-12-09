@@ -19,7 +19,7 @@
 - Playing the game mindlessly.
 ## Four Keys To Fun (Lazzaro):
 ### Hard Fun:
-- Pleasure of achieving something.
+- Pleasure derived from challenge and mastery.
 ### Easy Fun:
 - No competition, game is paced to match the player.
 ### Serious Fun:
