@@ -1073,3 +1073,86 @@ main = do
 fibs = 0 : 1 : zipWith (+) fibs (tail fibs)
 -- take 8 fibs  -- [0,1,1,2,3,5,8,13]
 ```
+# Prolog:
+- **Terms:**
+	- Database: 
+		- facts and rules
+	- Facts:
+		- Statement we claim to be true
+	- Rules:
+		- 
+- Syntax:
+	- All statements end with `.`
+	- **Variable**: Identifier starting with uppercase letter.
+	- **Atom/Constant**: Identifier starting with a lowercase letter or `_`
+	- **Conditionals**: `if` is `:-`
+	- **Logical Operators**:
+		- `,` is `and` (and operator)
+		- `\` is `!`/`not` (negation operator)
+		- `=` is `==` (equality operator)
+	- **Lists (Scheme style)**:
+		- `([X | B])`; `X` is the car of the list, `B` is the cdr of the list.
+`Facts:`
+``` prolog
+male(bob).
+male(john).
+male(trevor).
+male(mark).
+male(james).
+
+female(alice).
+female(eve).
+
+parent(bob, john).
+parent(alice, john).
+parent(bob, eve).
+parent(eve, trevor).
+parent(eve, mark).
+parent(mark, james).
+```
+- `bob` and `alice` are examples of **atoms/constants**
+`Queries (using above):`
+```prolog
+male(alice) % false
+male(adam) % false
+male(bob) % true
+% returns multiple values for which X is true.
+female(X) % X = alice \n X = eve
+
+parent(eve, Child) % Child = mark \n Child = trevor
+```
+- `X` and `Child` are examples of **variables**
+`Rules (considering above):`
+```
+mother(X,Y) :- parent(X, Y) , female(X).
+% below checks that X and Y share the same parent and that X and Y are not equal.
+siblings(X, Y) :- parent(P, X) , parent (P, Y), X \= Y.
+```
+- Checks if `X` is the parent of `Y` and `X` is female.
+`Queries (using above):`
+```prolog
+mother(eve, Child) % Child = mark \n Child = trevor
+```
+
+`Recursive Rule:`
+```prolog
+ancestor(X, Y) :- parent(X, Y). % base case
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y). % recursive case
+```
+
+`Lists:`
+```prolog
+% A predicate on lists (fact):
+contains([X | _], X)
+% if the first element is the thing we are searching for for, then contains is true.
+contains([_ | Rest], X) :- contains(Rest, X).
+% if the first element is not X, search in the rest of the list. Note that the Rest is a list.
+% notice that none of hte cases match the empty list, so contains([], anything) will never be true.
+```
+
+`Query On Lists:`
+```prolog
+contains([4,2,6,3,6,4], 6). % true \n true
+contains([4,2,6,3,6,4], 7). % false
+```
+- first query will return `true` twice, because `6` appears in the list twice.
